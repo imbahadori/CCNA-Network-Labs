@@ -1,0 +1,55 @@
+PROJECT 1 – ENTERPRISE VLAN & INTER-VLAN ROUTING
+================================================
+
+DEVICE: SW1
+-----------
+
+enable
+configure terminal
+
+vlan 10
+name SALES
+exit
+
+vlan 20
+name HR
+exit
+
+vlan 30
+name IT
+exit
+
+
+DEVICE: R1
+-----------
+
+enable
+configure terminal
+
+interface gigabitEthernet 0/0
+no shutdown
+exit
+
+interface gigabitEthernet 0/0.10
+encapsulation dot1Q 10
+ip address [YOUR_IP_ADDRESS] [YOUR_SUBNET_MASK]
+exit
+
+interface gigabitEthernet 0/0.20
+encapsulation dot1Q 20
+ip address [YOUR_IP_ADDRESS] [YOUR_SUBNET_MASK]
+exit
+
+interface gigabitEthernet 0/0.30
+encapsulation dot1Q 30
+ip address [YOUR_IP_ADDRESS] [YOUR_SUBNET_MASK]
+exit
+
+
+VERIFICATION
+-------------
+
+show vlan brief
+show interfaces trunk
+show ip interface brief
+show ip route

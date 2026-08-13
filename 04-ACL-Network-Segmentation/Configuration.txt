@@ -1,0 +1,143 @@
+PROJECT 4 – ACL & NETWORK SEGMENTATION
+======================================
+
+
+SW1
+---
+
+VLAN CONFIGURATION
+
+enable
+configure terminal
+
+vlan 10
+name USERS
+exit
+
+vlan 20
+name ADMIN
+exit
+
+vlan 30
+name GUEST
+exit
+
+
+TRUNK TO R1
+
+interface gigabitEthernet 0/1
+switchport mode trunk
+exit
+
+
+TRUNK TO SW2
+
+interface gigabitEthernet 0/2
+switchport mode trunk
+exit
+
+
+END
+
+end
+write memory
+
+
+SW2
+---
+
+VLAN CONFIGURATION
+
+enable
+configure terminal
+
+vlan 10
+name USERS
+exit
+
+vlan 20
+name ADMIN
+exit
+
+vlan 30
+name GUEST
+exit
+
+
+TRUNK TO SW1
+
+interface gigabitEthernet 0/1
+switchport mode trunk
+exit
+
+end
+write memory
+
+
+R1
+--
+
+enable
+configure terminal
+hostname R1
+
+
+VLAN 10
+
+interface gigabitEthernet 0/0.10
+encapsulation dot1Q 10
+ip address 192.168.10.1 255.255.255.0
+exit
+
+
+VLAN 20
+
+interface gigabitEthernet 0/0.20
+encapsulation dot1Q 20
+ip address 192.168.20.1 255.255.255.0
+exit
+
+
+VLAN 30
+
+interface gigabitEthernet 0/0.30
+encapsulation dot1Q 30
+ip address 192.168.30.1 255.255.255.0
+exit
+
+
+ENABLE PHYSICAL INTERFACE
+
+interface gigabitEthernet 0/0
+no shutdown
+exit
+
+
+EXTENDED ACL
+
+access-list 100 deny ip 192.168.30.0 0.0.0.255 192.168.10.0 0.0.0.255
+access-list 100 deny ip 192.168.30.0 0.0.0.255 192.168.20.0 0.0.0.255
+access-list 100 permit ip any any
+
+
+APPLY ACL
+
+interface gigabitEthernet 0/0.30
+ip access-group 100 in
+exit
+
+
+END
+
+end
+write memory
+
+
+VERIFICATION
+-------------
+
+show access-lists
+show ip interface brief
+show interfaces trunk
+show vlan brief
+show ip route

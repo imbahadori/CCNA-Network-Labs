@@ -1,0 +1,127 @@
+PROJECT 3 – STP & ETHERCHANNEL
+==============================
+
+
+SW1
+---
+
+VLAN CONFIGURATION
+
+enable
+configure terminal
+
+vlan 10
+name USERS
+exit
+
+vlan 20
+name ADMIN
+exit
+
+
+ETHERCHANNEL 1 – SW1 ↔ SW2
+
+interface range gigabitEthernet 0/1-2
+switchport mode trunk
+channel-group 1 mode active
+exit
+
+interface port-channel 1
+switchport mode trunk
+exit
+
+
+ETHERCHANNEL 2 – SW1 ↔ SW3
+
+interface range fastEthernet 0/23-24
+switchport mode trunk
+channel-group 2 mode active
+exit
+
+interface port-channel 2
+switchport mode trunk
+exit
+
+
+STP
+
+spanning-tree vlan 10 root primary
+spanning-tree vlan 20 root primary
+
+end
+write memory
+
+
+SW2
+---
+
+ETHERCHANNEL 1 – SW2 ↔ SW1
+
+interface range gigabitEthernet 0/1-2
+switchport mode trunk
+channel-group 1 mode active
+exit
+
+interface port-channel 1
+switchport mode trunk
+exit
+
+
+ETHERCHANNEL 3 – SW2 ↔ SW3
+
+interface range fastEthernet 0/21-22
+switchport mode trunk
+channel-group 3 mode active
+exit
+
+interface port-channel 3
+switchport mode trunk
+exit
+
+
+STP
+
+spanning-tree vlan 10 root secondary
+spanning-tree vlan 20 root secondary
+
+end
+write memory
+
+
+SW3
+---
+
+ETHERCHANNEL 2 – SW3 ↔ SW1
+
+interface range fastEthernet 0/23-24
+switchport mode trunk
+channel-group 2 mode active
+exit
+
+interface port-channel 2
+switchport mode trunk
+exit
+
+
+ETHERCHANNEL 3 – SW3 ↔ SW2
+
+interface range fastEthernet 0/21-22
+switchport mode trunk
+channel-group 3 mode active
+exit
+
+interface port-channel 3
+switchport mode trunk
+exit
+
+end
+write memory
+
+
+VERIFICATION
+-------------
+
+show etherchannel summary
+show interfaces trunk
+show spanning-tree
+show vlan brief
